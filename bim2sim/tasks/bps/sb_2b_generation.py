@@ -182,6 +182,9 @@ class AddSpaceBoundaries2B(ITask):
                     b_bound.bound_element = instance
                     break
             space_obj.space_boundaries.append(b_bound)
-            b_bound.bound_element.space_boundaries.append(b_bound)
+            if b_bound.bound_element is None:
+                b_bound.physical = False
+            else:
+                b_bound.bound_element.space_boundaries.append(b_bound)
             inst_2b[b_bound.guid] = b_bound
         return inst_2b

@@ -2314,15 +2314,15 @@ class IdfObject:
                         surface_type = "Roof"
                 else:
                     logger.warning(f"No surface type matched for {inst_obj}!")
-        elif not inst_obj.physical:
-            if not PyOCCTools.compare_direction_of_normals(
-                    inst_obj.bound_normal, gp_XYZ(0, 0, 1)):
-                surface_type = 'Wall'
-            else:
-                if inst_obj.top_bottom == BoundaryOrientation.bottom:
-                    surface_type = "Floor"
-                elif inst_obj.top_bottom == BoundaryOrientation.top:
-                    surface_type = "Ceiling"
+        elif inst_obj.top_bottom == BoundaryOrientation.bottom:
+            surface_type = "Floor"
+        elif inst_obj.top_bottom == BoundaryOrientation.top:
+            surface_type = "Ceiling"
+        elif inst_obj.top_bottom == BoundaryOrientation.vertical:
+            surface_type = "Wall"
+        elif not PyOCCTools.compare_direction_of_normals(
+                inst_obj.bound_normal, gp_XYZ(0, 0, 1)):
+            surface_type = 'Wall'
         else:
             logger.warning(f"No surface type matched for {inst_obj}!")
 
